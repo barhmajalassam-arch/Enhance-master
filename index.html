@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HD Video AI - Video Enhancer</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;border-bottom:1px solid #252938;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:22px;font-weight:bold;color:#9d8cff}
+.logo span{color:white}
+.tag{font-size:11px;color:#9d8cff}
+main{max-width:650px;margin:auto;padding:28px 18px}
+h1{text-align:center;font-size:34px;margin-bottom:10px}
+h1 span{color:#9d8cff}
+.sub{text-align:center;color:#a5a8b7;line-height:1.6}
+.upload{
+ margin-top:30px;padding:35px 15px;
+ border:2px dashed #6254b7;border-radius:18px;
+ text-align:center;background:#131522;
+}
+.upload .symbol{font-size:42px}
+.upload p{color:#a5a8b7}
+button,.select{
+ width:100%;padding:15px;border-radius:10px;
+ border:0;font-size:15px;margin-top:12px;
+}
+button{background:#8068ed;color:white;font-weight:bold}
+button:disabled{opacity:.5}
+input[type=file]{display:none}
+video{width:100%;max-height:280px;background:#000;
+ border-radius:12px;margin-top:15px}
+#preview{display:none}
+.panel{
+ margin-top:22px;padding:20px;background:#131522;
+ border:1px solid #282c40;border-radius:15px;
+}
+label{display:block;color:#c6c8d4;margin:15px 0 8px}
+select{background:#202337;color:white;border:1px solid #41465d}
+.info{color:#a5a8b7;font-size:13px;line-height:1.6}
+#status{color:#b9a9ff;margin-top:15px;text-align:center}
+footer{text-align:center;color:#73778b;padding:35px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">HD <span>Video AI</span></div>
+ <div class="tag">VIDEO ENHANCER</div>
+</header>
+
+<main>
+ <h1>Make Videos <span>Better.</span></h1>
+ <p class="sub">Improve your video quality with our AI enhancement platform.</p>
+
+ <div class="upload">
+  <div class="symbol">📁</div>
+  <h3>Upload Your Video</h3>
+  <p>Select a video from your device</p>
+  <label for="videoFile">
+   <button type="button">Choose Video</button>
+  </label>
+  <input type="file" id="videoFile" accept="video/*">
+ </div>
+
+ <div id="preview">
+  <div class="panel">
+   <h3>Your Video</h3>
+   <video id="player" controls playsinline></video>
+   <p id="fileInfo" class="info"></p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Enhancement Settings</h3>
+  <label for="quality">Select Output Quality</label>
+  <select class="select" id="quality">
+   <option value="720">HD 720p</option>
+   <option value="1080" selected>Full HD 1080p</option>
+   <option value="2160">4K Ultra HD</option>
+  </select>
+  <button id="enhance" disabled>✨ Enhance Video</button>
+  <div id="status">Choose a video to get started.</div>
+  <p class="info">AI enhancement processing will be available after connecting the video processing engine.</p>
+ </div>
+</main>
+
+<footer>
+ HD Video AI · Video Enhancement Platform
+</footer>
+
+<script>
+const fileInput=document.getElementById('videoFile');
+const player=document.getElementById('player');
+const preview=document.getElementById('preview');
+const button=document.getElementById('enhance');
+const status=document.getElementById('status');
+let videoURL=null;
+
+fileInput.addEventListener('change',()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(file);
+ player.src=videoURL;
+ preview.style.display='block';
+ button.disabled=false;
+
+ document.getElementById('fileInfo').textContent=
+ file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';
+
+ status.textContent='Video loaded successfully. Select output quality.';
+});
+
+button.addEventListener('click',()=>{
+ status.textContent=
+ 'Video selected. AI processing engine is not connected yet.';
+});
+</script>
+</body>
+</html>
